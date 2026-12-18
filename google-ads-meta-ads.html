@@ -4,39 +4,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Google Ads Project | Feni Kansagara</title>
+
+<title>Google Ads & Meta Ads | Feni Kansagara</title>
+
 <style>
-body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
-header{background:#171717;padding:25px 8%}
-header a{color:white;text-decoration:none}
-main{max-width:900px;margin:45px auto;padding:35px;background:white;border-radius:12px}
-h1{color:#b58b45;font-size:36px}
-li{margin:12px 0;line-height:1.6}
-.tag{display:inline-block;background:#eee7da;padding:8px 12px;border-radius:20px;margin:5px}
-.back{display:inline-block;margin-top:25px;padding:12px 20px;background:#171717;color:white;text-decoration:none;border-radius:5px}
-footer{text-align:center;padding:25px;color:#666}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #171717;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.back-btn {
+    background: #000;
+    color: white;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.back-btn:hover {
+    background: #444;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.heading h1 {
+    font-size: 36px;
+    color: #b58b45;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.ads-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.ads-card {
+    display: block;
+    background: white;
+    padding: 35px;
+    min-height: 230px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #222;
+    transition: 0.3s;
+}
+
+.ads-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+    border-color: #b58b45;
+}
+
+.card-number {
+    display: inline-block;
+    background: #171717;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.ads-card h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #b58b45;
+}
+
+.ads-card p {
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.view-link {
+    color: #222;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+@media(max-width:700px) {
+    .ads-container {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+}
 </style>
 </head>
+
 <body>
-<header><a href="../index.html">← Back to Portfolio</a></header>
-<main>
-<p>MY PROJECT / 02</p>
-<h1>Google Ads Campaign</h1>
-<p>Planning and creating a Google Ads campaign as part of my digital marketing training.</p>
-<h2>Work Completed</h2>
-<ul>
-<li>Prepared ad headlines and descriptions.</li>
-<li>Selected relevant keywords and search themes.</li>
-<li>Planned audience targeting.</li>
-<li>Prepared call-to-action and sitelink ideas.</li>
-<li>Learned campaign goals and budget planning.</li>
-</ul>
-<h2>Skills Used</h2>
-<span class="tag">Google Ads</span>
-<span class="tag">Keyword Research</span>
-<span class="tag">Ad Copywriting</span>
-<br><a class="back" href="../index.html">Back to Home</a>
-</main>
-<footer>© 2026 Feni Kansagara | Portfolio</footer>
+
+<header>
+    <a href="../index.html#projects" class="back-btn">
+        ← Back to Portfolio
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Google Ads & Meta Ads</h1>
+        <p>
+            Explore my advertising projects, campaign planning
+            and digital marketing work.
+        </p>
+    </div>
+
+    <div class="ads-container">
+
+        <!-- GOOGLE ADS CARD -->
+        <a href="google-ads.html" class="ads-card">
+
+            <span class="card-number">01</span>
+
+            <h2>Google Ads</h2>
+
+            <p>
+                Keyword research, ad copywriting,
+                campaign planning and Google Ads strategy.
+            </p>
+
+            <span class="view-link">View Project →</span>
+
+        </a>
+
+        <!-- META ADS CARD -->
+        <a href="meta-ads.html" class="ads-card">
+
+            <span class="card-number">02</span>
+
+            <h2>Meta Ads</h2>
+
+            <p>
+                Facebook and Instagram advertising,
+                audience targeting and lead generation campaigns.
+            </p>
+
+            <span class="view-link">View Project →</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Feni Kansagara | Portfolio
+</footer>
+
 </body>
 </html>
