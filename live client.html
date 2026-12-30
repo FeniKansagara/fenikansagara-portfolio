@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -163,6 +164,65 @@ main {
     margin: 8px 2px 2px;
 }
 
+/* CAROUSEL POSTS */
+
+.carousel-box {
+    width: 100%;
+    aspect-ratio: 1080 / 1350;
+    background: #eee;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,.78);
+    color: white;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-arrow:hover {
+    background: #000;
+}
+
+.carousel-arrow.prev {
+    left: 10px;
+}
+
+.carousel-arrow.next {
+    right: 10px;
+}
+
+.slide-count {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,.78);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
 /* REELS */
 
 .reel-frame {
@@ -305,7 +365,7 @@ footer strong {
 
             <article class="work-card">
                 <div class="media-frame">
-                   <img src="singlepost2.png" alt="Single Post">
+                    <img src="singlepost2.png" alt="Single Post">
                 </div>
 
                 <h3>Single Post 02</h3>
@@ -323,25 +383,63 @@ footer strong {
         <div class="section-heading">
             <span>02 / SOCIAL MEDIA</span>
             <h2>Carousel Posts</h2>
-            <p>Three carousel post creatives.</p>
+            <p>Two carousel post projects with six slides each.</p>
         </div>
 
         <div class="gallery">
 
-            <article class="work-card">
-                <div class="media-frame">
-                    <img src="images/live-work/carousel-post1.png" alt="Carousel 1">
-                </div>
-                <h3>Carousel Post 01</h3>
-                <span class="tag">Carousel</span>
-            </article>
+            <!-- CAROUSEL POST 01 -->
 
             <article class="work-card">
-                <div class="media-frame">
-                    <img src="images/live-work/carousel-post2.png" alt="Carousel 2">
+
+                <div class="carousel-box" id="carousel1">
+
+                    <img src="images/carousel1-slide1.png"
+                         class="carousel-image"
+                         alt="Carousel Post 01 Slide 1">
+
+                    <button type="button"
+                            class="carousel-arrow prev"
+                            onclick="changeSlide('carousel1', -1)">&#10094;</button>
+
+                    <button type="button"
+                            class="carousel-arrow next"
+                            onclick="changeSlide('carousel1', 1)">&#10095;</button>
+
+                    <div class="slide-count">1 / 6</div>
+
                 </div>
+
+                <h3>Carousel Post 01</h3>
+                <span class="tag">Carousel</span>
+
+            </article>
+
+            <!-- CAROUSEL POST 02 -->
+
+            <article class="work-card">
+
+                <div class="carousel-box" id="carousel2">
+
+                    <img src="images/carousel2-slide1.png"
+                         class="carousel-image"
+                         alt="Carousel Post 02 Slide 1">
+
+                    <button type="button"
+                            class="carousel-arrow prev"
+                            onclick="changeSlide('carousel2', -1)">&#10094;</button>
+
+                    <button type="button"
+                            class="carousel-arrow next"
+                            onclick="changeSlide('carousel2', 1)">&#10095;</button>
+
+                    <div class="slide-count">1 / 6</div>
+
+                </div>
+
                 <h3>Carousel Post 02</h3>
                 <span class="tag">Carousel</span>
+
             </article>
 
         </div>
@@ -506,6 +604,60 @@ footer strong {
     <p>&copy; 2026 <strong>Feni Kansagara</strong>. Live Client Work Portfolio.</p>
     <p>Learn • Create • Grow</p>
 </footer>
+
+<script>
+
+/* CAROUSEL SLIDES */
+
+const carouselSlides = {
+
+    carousel1: [
+        "images/carousel1-slide1.png",
+        "images/carousel1-slide2.png",
+        "images/carousel1-slide3.png",
+        "images/carousel1-slide4.png",
+        "images/carousel1-slide5.png",
+        "images/carousel1-slide6.png"
+    ],
+
+    carousel2: [
+        "images/carousel2-slide1.png",
+        "images/carousel2-slide2.png",
+        "images/carousel2-slide3.png",
+        "images/carousel2-slide4.png",
+        "images/carousel2-slide5.png",
+        "images/carousel2-slide6.png"
+    ]
+
+};
+
+const currentSlides = {
+    carousel1: 0,
+    carousel2: 0
+};
+
+function changeSlide(carouselId, direction) {
+
+    const slides = carouselSlides[carouselId];
+    const box = document.getElementById(carouselId);
+
+    currentSlides[carouselId] =
+        (currentSlides[carouselId] + direction + slides.length)
+        % slides.length;
+
+    const index = currentSlides[carouselId];
+
+    box.querySelector(".carousel-image").src = slides[index];
+
+    box.querySelector(".carousel-image").alt =
+        "Carousel Slide " + (index + 1);
+
+    box.querySelector(".slide-count").textContent =
+        (index + 1) + " / " + slides.length;
+
+}
+
+</script>
 
 </body>
 </html>
